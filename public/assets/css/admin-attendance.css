@@ -1,0 +1,311 @@
+:root{
+  /* Brutalism tokens */
+  --bg: #f6f6f6;
+  --text: #0b0b0b;
+  --muted: #3d3d3d;
+  --line: #0b0b0b;
+  --accent: #ff2d55;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+a{ color: inherit; }
+
+/* ---- Bootstrap-ish overrides (for report.php) ---- */
+.container{ max-width: 1080px; }
+.navbar{
+  border-bottom: 3px solid var(--line);
+}
+.navbar.bg-dark{ background: #fff !important; }
+.navbar .navbar-brand{
+  color: var(--text) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.navbar .btn{
+  border: 2px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: var(--text) !important;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.navbar .btn:hover{ transform: translate(-2px,-2px); background: #f0f0f0 !important; }
+.navbar .btn:active{ transform: translate(0,0); }
+
+.card{
+  border: 3px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+}
+.card.text-white{
+  color: #fff !important;
+}
+.card.bg-primary,
+.card.bg-success,
+.card.bg-secondary,
+.card.bg-danger{
+  background: #0b0b0b !important;
+}
+.card.bg-primary .opacity-75,
+.card.bg-success .opacity-75,
+.card.bg-secondary .opacity-75,
+.card.bg-danger .opacity-75{
+  opacity: 1 !important;
+}
+.card-header{
+  border-bottom: 3px solid var(--line) !important;
+  background: #fff !important;
+}
+.shadow-sm{ box-shadow: none !important; }
+
+.badge{
+  border-radius: 0 !important;
+  border: 2px solid var(--line);
+  background: #fff !important;
+  color: var(--text) !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.badge.bg-success{ background: #d9ffd9 !important; }
+.badge.bg-secondary{ background: #efefef !important; }
+.badge.bg-danger{ border-color: var(--accent) !important; background: #ffd9df !important; }
+
+.table thead th{
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--line) !important;
+}
+.table tbody td{
+  border-top: 1px solid rgba(11,11,11,.25) !important;
+}
+
+/* ---- ER components (for list.php) ---- */
+.er-nav{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 3px solid var(--line);
+}
+.er-nav__inner{
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.er-brand{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.er-brand__dot{
+  width: 14px;
+  height: 14px;
+  background: var(--text);
+  border: 2px solid var(--line);
+}
+.er-nav__actions{ display:flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+.er-btn{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 0;
+  border: 2px solid var(--line);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.er-btn:hover{ transform: translate(-2px,-2px); background: #f0f0f0; }
+.er-btn:active{ transform: translate(0,0); }
+.er-btn--sm{ padding: 7px 10px; font-size: 12px; }
+.er-btn--accent, .er-btn--indigo{
+  border-color: var(--accent);
+}
+.er-btn--accent:hover, .er-btn--indigo:hover{
+  background: rgba(255,45,85,.08);
+}
+
+.er-page{
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 18px 60px;
+}
+
+.er-alert{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 0;
+  border: 2px solid var(--line);
+  background: #fff;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.er-alert--success{ background: #d9ffd9; }
+.er-alert--error{ background: #ffd9df; }
+
+.er-hero{
+  border: 3px solid var(--line);
+  background: #fff;
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+}
+.er-hero__label{
+  margin: 0 0 6px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+  color: var(--muted);
+}
+.er-hero__title{
+  margin: 0 0 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  font-size: 22px;
+}
+.er-hero__meta{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.er-hero__meta-item{
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  border: 2px solid var(--line);
+  padding: 6px 10px;
+  background: #fff;
+}
+
+.er-card{
+  border: 3px solid var(--line);
+  background: #fff;
+}
+.er-card__head{
+  padding: 14px 16px;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 10px;
+  border-bottom: 3px solid var(--line);
+}
+.er-card__title{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.er-card__title-dot{
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border: 2px solid var(--line);
+}
+.er-card__count{
+  border: 2px solid var(--line);
+  padding: 6px 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.er-empty{
+  padding: 28px 16px;
+  color: var(--muted);
+}
+
+.er-table-wrap{ overflow:auto; }
+.er-table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.er-table thead th{
+  text-align:left;
+  padding: 12px 16px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 3px solid var(--line);
+}
+.er-table tbody td{
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(11,11,11,.25);
+  vertical-align: middle;
+}
+.er-name{ font-weight: 800; }
+.er-email, .er-date{ color: var(--muted); font-size: 13px; }
+
+/* Confirm overlay/modal (used by list.php) */
+.er-overlay{
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.er-overlay.active{ display: flex; }
+.er-modal{
+  width: min(520px, 100%);
+  background: #fff;
+  border: 3px solid var(--line);
+  padding: 18px;
+}
+.er-modal__title{
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.er-modal__body{
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.er-modal__name{ color: var(--text); font-weight: 800; }
+.er-modal__actions{
+  display:flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.er-modal__icon{ display:none; }
+
+@media (max-width: 920px){
+  .er-hero__title{ font-size: 18px; }
+}
